@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -16,12 +17,11 @@ pipeline {
                     npm --version
                     npm ci
                     npm run build
-                    ls -ls
-
-
-                '''    
+                    ls -la
+                '''
             }
         }
+
         stage('Test') {
             agent {
                 docker {
@@ -37,7 +37,7 @@ pipeline {
                     npm test
                 '''
             }
-
         }
     }
 }
+ 
