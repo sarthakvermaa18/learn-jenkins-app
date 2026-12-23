@@ -22,7 +22,10 @@ pipeline {
             }
         }
 
-        stage('Test') {
+
+        stage('Tests') {
+            parallel {
+                 stage('Unit test') {
             agent {
                 docker {
                     image 'node:19-alpine'
@@ -57,6 +60,11 @@ pipeline {
                 '''
             }
         }
+
+            }
+        }
+
+       
     }
 
     post {
