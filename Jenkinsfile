@@ -46,7 +46,7 @@ pipeline {
             }
         }
 
-        stage('E2E') {
+                stage('E2E') {
             agent {
                 docker {
                     image 'mcr.microsoft.com/playwright:v1.39.0-jammy'
@@ -55,15 +55,14 @@ pipeline {
             }
             steps {
                 sh '''
-                    mkdir -p /tmp/serve
-                    npm install --prefix /tmp/serve --no-audit --no-fund serve@14.2.8
-                    /tmp/serve/node_modules/.bin/serve -s build &
-                    sleep 10
                     CI=true npx playwright test --reporter=html
                 '''
             }
             post {
                 always {
+                    junit allowEmptyResults: true,
+                          testResults: 'jest-results/e2e-junit.xml'
+
                     publishHTML([
                         allowMissing: true,
                         alwaysLinkToLastBuild: false,
@@ -77,7 +76,6 @@ pipeline {
                 }
             }
         }
-
         stage('Deploy') {
             agent {
                 docker {
